@@ -1,32 +1,20 @@
 %global apiversion 0.5
 
 Name: libcmis
-Version: 0.5.1
-Release: 13%{?dist}
+Version: 0.5.2
+Release: 1%{?dist}
 Summary: A C/C++ client library for CM interfaces
 
 License: GPLv2+ or LGPLv2+ or MPLv1.1
 URL: https://github.com/tdf/libcmis
-Source: https://github.com/tdf/libcmis/releases/download/v%{version}/%{name}-%{version}.tar.gz
+Source: https://github.com/tdf/libcmis/releases/download/v%{version}/%{name}-%{version}.tar.xz
 
-BuildRequires: autoconf
-BuildRequires: automake
 BuildRequires: boost-devel
+BuildRequires: gcc-c++
 BuildRequires: pkgconfig(cppunit)
 BuildRequires: pkgconfig(libcurl)
 BuildRequires: pkgconfig(libxml-2.0)
 BuildRequires: xmlto
-
-Patch0: 0001-Add-new-Google-Drive-OAuth-2.0-login-procedure.patch
-Patch1: 0002-Add-new-mokup-login-pages.patch
-Patch2: 0003-Fix-test-in-test-factory.patch
-Patch3: 0004-Fix-test-in-test-gdrive.patch
-Patch4: 0005-Fix-test-in-test-onedrive.patch
-Patch5: 0001-update-boost.m4-to-fix-version-detection-with-gcc-6..patch
-Patch6: 0001-rhbz-1410197-limit-the-number-of-redirections.patch
-Patch7: 0001-do-not-try-to-use-on-an-empty-string.patch
-Patch8: 0002-return-early-if-the-time-part-is-empty.patch
-Patch9: 0001-Properly-encode-OAuth2-credentials.patch
 
 %description
 LibCMIS is a C/C++ client library for working with CM (content management)
@@ -55,8 +43,6 @@ command line.
 %autosetup -p1
 
 %build
-aclocal -I m4
-autoconf
 %configure --disable-silent-rules --disable-static --disable-werror \
     DOCBOOK2MAN='xmlto man'
 sed -i \
@@ -96,6 +82,9 @@ make %{?_smp_mflags} check
 %{_mandir}/man1/cmis-client.1*
 
 %changelog
+* Fri Mar 13 2020 Caolán McNamara <caolanm@redhat.com> - 0.5.2-1
+- Related: rhbz#1796893 update to 0.5.2
+
 * Wed Nov 07 2018 Stephan Bergmann <sbergman@redhat.com> - 0.5.1-13
 - Resolves: rhbz#1647470 fix Google Drive login
 
